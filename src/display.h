@@ -15,4 +15,10 @@ void printMenu(void);
 /* Pose une question et lit un entier au clavier (redemande tant que la saisie est invalide). */
 int askInt(const char *question);
 
+/* Affiche le sous-menu des paramètres. */
+void printSettingsMenu(void);
+
+/* Pose une question et lit un seul caractère visible (redemande tant que la saisie est invalide). */
+char askChar(const char *question);
+
 #endif

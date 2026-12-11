@@ -8,6 +8,46 @@
 #include "grid.h"
 #include "rules.h"
 #include "display.h"
+#include "settings.h"
+
+/* Demande les nouveaux symboles des cellules vivantes et mortes. */
+static void changeSymbols(void)
+{
+    Settings *settings = getSettings();
+
+    char alive = askChar("Symbole des cellules vivantes : ");
+    char dead = askChar("Symbole des cellules mortes : ");
+    while (dead == alive) {
+        printf("Les deux symboles doivent être différents.\n");
+        dead = askChar("Symbole des cellules mortes : ");
+    }
+    settings->aliveSymbol = alive;
+    settings->deadSymbol = dead;
+    printf("Symboles mis à jour : vivante = '%c', morte = '%c'.\n", alive, dead);
+}
+
+/* Sous-menu « Paramètres ». La grille et le compteur peuvent être remplacés. */
+static void settingsMenu(Cell ***grid, int *generation)
+{
+    int choice = -1;
+
+    while (choice != 0) {
+        printSettingsMenu();
+        choice = askInt("Votre choix : ");
+
+        switch (choice) {
+            case 0:
+                break;
+            case 1:
+                changeSymbols();
+                printGrid(*grid, *generation);
+                break;
+            default:
+                printf("Option inconnue.\n");
+                break;
+        }
+    }
+}
 
 int main(void)
 {
@@ -40,6 +80,9 @@ int main(void)
                 }
                 generation++;
                 printGrid(grid, generation);
+                break;
+            case 5:
+                settingsMenu(&grid, &generation);
                 break;
             default:
                 printf("Option inconnue.\n");
