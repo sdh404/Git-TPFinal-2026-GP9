@@ -26,6 +26,30 @@ static void changeSymbols(void)
     printf("Symboles mis à jour : vivante = '%c', morte = '%c'.\n", alive, dead);
 }
 
+/* Remplace la grille par une grille aléatoire de densité choisie. La grille est conservée en cas d'erreur. */
+static void newRandomGrid(Cell ***grid, int *generation)
+{
+    Settings *settings = getSettings();
+
+    int density = askInt("Densité de cellules vivantes (0 à 100 %) : ");
+    while (density < 0 || density > 100) {
+        printf("La densité doit être comprise entre 0 et 100.\n");
+        density = askInt("Densité de cellules vivantes (0 à 100 %) : ");
+    }
+
+    Cell **newGrid = createRandomGridWithDensity(density);
+    if (newGrid == NULL) {
+        fprintf(stderr, "Erreur : impossible d'allouer la nouvelle grille, l'ancienne est conservée.\n");
+        return;
+    }
+
+    freeGrid(*grid);
+    *grid = newGrid;
+    *generation = 0;
+    settings->density = density;
+    printf("Nouvelle grille générée avec %d %% de cellules vivantes.\n", density);
+}
+
 /* Sous-menu « Paramètres ». La grille et le compteur peuvent être remplacés. */
 static void settingsMenu(Cell ***grid, int *generation)
 {
@@ -40,6 +64,10 @@ static void settingsMenu(Cell ***grid, int *generation)
                 break;
             case 1:
                 changeSymbols();
+                printGrid(*grid, *generation);
+                break;
+            case 2:
+                newRandomGrid(grid, generation);
                 printGrid(*grid, *generation);
                 break;
             default:

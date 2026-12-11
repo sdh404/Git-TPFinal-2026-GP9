@@ -34,6 +34,7 @@ void printSettingsMenu(void)
 {
     printf("\n");
     printf("1 - Changer les symboles\n");
+    printf("2 - Nouvelle grille aléatoire (densité au choix)\n");
     printf("0 - Retour\n");
 }
 

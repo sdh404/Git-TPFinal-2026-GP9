@@ -44,6 +44,21 @@ Cell **createRandomGrid(void)
     return grid;
 }
 
+Cell **createRandomGridWithDensity(int density)
+{
+    Cell **grid = createEmptyGrid();
+    if (grid == NULL) {
+        return NULL;
+    }
+
+    for (int i = 0; i < GRID_SIZE; i++) {
+        for (int j = 0; j < GRID_SIZE; j++) {
+            grid[i][j].status = (rand() % 100 < density) ? ALIVE : DEAD;
+        }
+    }
+    return grid;
+}
+
 Cell **copyGrid(Cell **source)
 {
     Cell **copy = createEmptyGrid();
