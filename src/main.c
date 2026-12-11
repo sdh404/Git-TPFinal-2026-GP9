@@ -70,6 +70,10 @@ static void settingsMenu(Cell ***grid, int *generation)
                 newRandomGrid(grid, generation);
                 printGrid(*grid, *generation);
                 break;
+            case 3:
+                getSettings()->torus = !getSettings()->torus;
+                printf("Bords toriques %s.\n", getSettings()->torus ? "activés" : "désactivés");
+                break;
             default:
                 printf("Option inconnue.\n");
                 break;

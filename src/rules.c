@@ -9,6 +9,7 @@
 
 #include <stddef.h>
 #include "rules.h"
+#include "settings.h"
 
 int countNeighboursAlive(Cell **grid, int row, int col)
 {
@@ -20,15 +21,26 @@ int countNeighboursAlive(Cell **grid, int row, int col)
      *   ( 0,-1)   X    ( 0,+1)
      *   (+1,-1) (+1,0) (+1,+1)
      */
+    int torus = getSettings()->torus;
+
     for (int i = row - 1; i <= row + 1; i++) {
         for (int j = col - 1; j <= col + 1; j++) {
             if (i == row && j == col) {
-                continue;
+                continue; /* la cellule elle-même n'est pas sa propre voisine */
             }
-            if (i >= 0 && j >= 0 && i < GRID_SIZE && j < GRID_SIZE) {
-                if (grid[i][j].status == ALIVE) {
-                    count++;
-                }
+
+            int r = i;
+            int c = j;
+            if (torus) {
+                /* Bords toriques : on « replie » la grille (-1 devient GRID_SIZE - 1, GRID_SIZE devient 0) */
+                r = (i + GRID_SIZE) % GRID_SIZE;
+                c = (j + GRID_SIZE) % GRID_SIZE;
+            } else if (i < 0 || j < 0 || i >= GRID_SIZE || j >= GRID_SIZE) {
+                continue; /* hors de la grille */
+            }
+
+            if (grid[r][c].status == ALIVE) {
+                count++;
             }
         }
     }
